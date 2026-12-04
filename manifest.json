@@ -1,6 +1,6 @@
 {
-  "name": "Sakuku - Catatan Hutang",
-  "short_name": "Sakuku",
+  "name": "DATANG - Dana Talang",
+  "short_name": "DATANG",
   "description": "Aplikasi pencatatan hutang piutang praktis, cepat, dan aman.",
   "start_url": "./index.html",
   "display": "standalone",

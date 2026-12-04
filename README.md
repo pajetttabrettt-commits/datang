@@ -1,6 +1,6 @@
-# Sakuku - Catatan Hutang & Piutang
+# DATANG - Dana Talang
 
-Aplikasi web modern untuk mencatat hutang dan piutang secara praktis, responsif, dan tersinkronisasi *real-time* ke **Google Cloud Firestore** (100% Gratis pada Firebase Spark Plan).
+Aplikasi web modern untuk mencatat dana talang, hutang, dan piutang secara praktis, responsif, dan tersinkronisasi *real-time* ke **Google Cloud Firestore** (100% Gratis pada Firebase Spark Plan).
 
 ---
 

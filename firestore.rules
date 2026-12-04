@@ -1,7 +1,7 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Mode Single User / Admin Catatan Hutang Sakuku
+    // Mode Single User / Admin DATANG - Dana Talang
     match /hutangs/{document=**} {
       allow read, write: if true;
     }
