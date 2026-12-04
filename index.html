@@ -142,6 +142,10 @@
                 <i class="fas fa-users w-5 text-center text-indigo-300 text-lg"></i>
                 <span>Data Hutang</span>
             </button>
+            <button onclick="switchMenu('catatan')" id="btn-nav-catatan" class="nav-link w-full text-left flex items-center gap-3 py-3 px-4 rounded-xl font-medium transition duration-150 text-indigo-200 hover:text-white hover:bg-indigo-800/60">
+                <i class="fas fa-note-sticky w-5 text-center text-indigo-300 text-lg"></i>
+                <span>Catatan</span>
+            </button>
             <button onclick="openModal('modalBackup')" class="nav-link w-full text-left flex items-center gap-3 py-3 px-4 rounded-xl font-medium transition duration-150 text-indigo-200 hover:text-white hover:bg-indigo-800/60">
                 <i class="fas fa-database w-5 text-center text-indigo-300 text-lg"></i>
                 <span>Cadangkan Data</span>
@@ -485,6 +489,57 @@
                 </div>
             </section>
 
+
+            <!-- ============================================== -->
+            <!-- SECTION 4: CATATAN TAMBAHAN (NOTES) -->
+            <!-- ============================================== -->
+            <section id="menu-catatan" class="page-enter space-y-5 hide">
+                <!-- Header & Tambah Catatan -->
+                <div class="glass-card p-4 sm:p-5 rounded-2xl shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                    <div>
+                        <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2">
+                            <i class="fas fa-note-sticky text-amber-500"></i>
+                            <span>Catatan Tambahan</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Simpan pengingat, janji bayar, atau catatan penting lainnya</p>
+                    </div>
+                    <button onclick="openModal('modalCatatanBaru')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-600 active:scale-95 text-white px-4 py-2.5 rounded-xl shadow-md shadow-amber-500/20 transition font-medium text-sm">
+                        <i class="fas fa-plus text-xs"></i>
+                        <span>Tambah Catatan</span>
+                    </button>
+                </div>
+
+                <!-- Search & Filter Catatan -->
+                <div class="glass-card p-4 rounded-2xl shadow-sm flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3">
+                    <div class="relative flex-1">
+                        <i class="fas fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="noteSearchInput" oninput="handleNoteSearch()" placeholder="Cari judul atau isi catatan..." class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 focus:bg-white outline-none transition">
+                    </div>
+                    <div class="flex bg-slate-100 p-1 rounded-xl text-xs font-medium w-full sm:w-auto">
+                        <button onclick="setNoteFilter('all')" id="tab-note-all" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs font-semibold transition">Semua</button>
+                        <button onclick="setNoteFilter('pinned')" id="tab-note-pinned" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">Penting</button>
+                    </div>
+                </div>
+
+                <!-- Grid Kartu Catatan -->
+                <div id="catatan-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Injected by JS -->
+                </div>
+
+                <!-- Empty State Catatan -->
+                <div id="catatan-empty-state" class="hidden glass-card p-10 rounded-2xl text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-3xl mx-auto mb-3">
+                        <i class="fas fa-note-sticky"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-lg">Belum Ada Catatan</h4>
+                    <p class="text-sm text-slate-500 max-w-sm mx-auto mt-1 mb-5">Buat catatan pengingat seperti jadwal tagih, nomor rekening, atau hal penting lainnya di sini.</p>
+                    <button onclick="openModal('modalCatatanBaru')" class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-white px-5 py-2.5 rounded-xl font-medium text-sm shadow-md shadow-amber-500/20 transition">
+                        <i class="fas fa-plus"></i>
+                        <span>Buat Catatan Pertama</span>
+                    </button>
+                </div>
+            </section>
+
         </div>
     </main>
 
@@ -494,15 +549,23 @@
             <i class="fas fa-chart-pie text-lg mb-1"></i>
             <span class="text-[10px] font-semibold">Dashboard</span>
         </button>
-        <button onclick="openModal('modalHutangBaru')" class="flex flex-col items-center justify-center -mt-5">
+        <button onclick="switchMenu('data-hutang')" id="btn-bottom-data-hutang" class="flex flex-col items-center justify-center w-full h-full text-slate-400 transition">
+            <i class="fas fa-users text-lg mb-1"></i>
+            <span class="text-[10px] font-semibold">Hutang</span>
+        </button>
+        <button onclick="openModal('modalHutangBaru')" class="flex flex-col items-center justify-center -mt-5 shrink-0 px-2">
             <div class="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-600/40 text-lg hover:scale-105 active:scale-95 transition">
                 <i class="fas fa-plus"></i>
             </div>
             <span class="text-[10px] font-semibold text-slate-600 mt-1">Tambah</span>
         </button>
-        <button onclick="switchMenu('data-hutang')" id="btn-bottom-data-hutang" class="flex flex-col items-center justify-center w-full h-full text-slate-400 transition">
-            <i class="fas fa-users text-lg mb-1"></i>
-            <span class="text-[10px] font-semibold">Hutang</span>
+        <button onclick="switchMenu('catatan')" id="btn-bottom-catatan" class="flex flex-col items-center justify-center w-full h-full text-slate-400 transition">
+            <i class="fas fa-note-sticky text-lg mb-1"></i>
+            <span class="text-[10px] font-semibold">Catatan</span>
+        </button>
+        <button onclick="openModal('modalBackup')" class="flex flex-col items-center justify-center w-full h-full text-slate-400 hover:text-indigo-700 transition">
+            <i class="fas fa-database text-lg mb-1"></i>
+            <span class="text-[10px] font-semibold">Cadangan</span>
         </button>
     </nav>
 
@@ -570,13 +633,14 @@
                     <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-bold">
                         <i class="fas fa-hand-holding-dollar"></i>
                     </div>
-                    <h3 class="font-bold text-base sm:text-lg text-slate-800">Catat Cicilan Pembayaran</h3>
+                    <h3 class="font-bold text-base sm:text-lg text-slate-800" id="title-modal-cicilan">Catat Cicilan Pembayaran</h3>
                 </div>
                 <button onclick="closeModal('modalCicilanBaru')" class="w-8 h-8 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 flex items-center justify-center transition">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
             <form onsubmit="simpanCicilan(event)" class="p-5 sm:p-6 space-y-4">
+                <input type="hidden" id="editCicilanId" value="">
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Jumlah Bayar (Rp) <span class="text-rose-500">*</span></label>
                     <div class="relative">
@@ -619,7 +683,62 @@
                 <div class="pt-2">
                     <button type="submit" id="btnSimpanCicilan" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl transition shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2">
                         <i class="fas fa-check"></i>
-                        <span>Simpan Cicilan ke Cloud</span>
+                        <span id="btn-text-modal-cicilan">Simpan Cicilan ke Cloud</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- MODAL 2B: TAMBAH / EDIT CATATAN TAMBAHAN -->
+    <!-- ============================================== -->
+    <div id="modalCatatanBaru" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex justify-center items-center backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-scale my-auto">
+            <div class="p-5 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-sm font-bold">
+                        <i class="fas fa-note-sticky"></i>
+                    </div>
+                    <h3 class="font-bold text-base sm:text-lg text-slate-800" id="title-modal-catatan">Tambah Catatan Baru</h3>
+                </div>
+                <button onclick="closeModal('modalCatatanBaru')" class="w-8 h-8 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 flex items-center justify-center transition">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form onsubmit="simpanCatatan(event)" class="p-5 sm:p-6 space-y-4">
+                <input type="hidden" id="editCatatanId" value="">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Judul Catatan</label>
+                    <input type="text" id="inputNoteTitle" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-medium focus:ring-2 focus:ring-amber-500 outline-none transition" placeholder="Cth: Jadwal tagih bulan ini">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Isi Catatan <span class="text-rose-500">*</span></label>
+                    <textarea id="inputNoteContent" required rows="4" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none transition" placeholder="Tulis catatan atau pengingat Anda di sini..."></textarea>
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                    <div class="flex-1">
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Warna Kartu</label>
+                        <select id="inputNoteColor" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-amber-500 outline-none">
+                            <option value="amber">Kuning (Catatan)</option>
+                            <option value="indigo">Biru (Umum)</option>
+                            <option value="emerald">Hijau (Keuangan)</option>
+                            <option value="rose">Merah (Penting)</option>
+                            <option value="slate">Abu-abu (Netral)</option>
+                        </select>
+                    </div>
+                    <div class="pt-5">
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs font-semibold text-slate-700">
+                            <input type="checkbox" id="inputNotePinned" class="w-4 h-4 rounded text-amber-500 focus:ring-amber-500 border-slate-300">
+                            <span><i class="fas fa-thumbtack text-amber-500 mr-1"></i>Pin Atas</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="pt-2">
+                    <button type="submit" id="btnSimpanCatatan" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 rounded-xl transition shadow-lg shadow-amber-500/30 flex items-center justify-center gap-2">
+                        <i class="fas fa-check"></i>
+                        <span id="btn-text-modal-catatan">Simpan Catatan</span>
                     </button>
                 </div>
             </form>
@@ -743,7 +862,7 @@
         // ==========================================
         // KONFIGURASI FIREBASE ANDA
         // ==========================================
-        const firebaseConfig = {
+const firebaseConfig = {
             apiKey: "AIzaSyC9nJWDMTIbAczfxXkgO-s_wZw2s9NAHoY",
             authDomain: "datang-fb65d.firebaseapp.com",
             projectId: "datang-fb65d",
@@ -752,7 +871,6 @@
             appId: "1:615006347693:web:ae303339fa23a40d1ec124",
             measurementId: "G-97CQ9BQLVX"
         };
-
         // Inisialisasi Firebase (100% Gratis - Tanpa Perlu Kartu Kredit / Blaze)
         let db = null;
         let isFirebaseActive = false;
@@ -762,10 +880,12 @@
             db = firebase.firestore();
             isFirebaseActive = true;
 
-            // Aktifkan offline persistence agar bisa diakses walau tanpa sinyal
-            db.enablePersistence({ synchronizeTabs: true }).catch(err => {
-                console.warn("Firestore offline persistence info:", err.code);
-            });
+            // Aktifkan offline persistence hanya di protokol http/https (bukan file://)
+            if (location.protocol === 'http:' || location.protocol === 'https:') {
+                db.enablePersistence({ synchronizeTabs: true }).catch(err => {
+                    console.warn("Firestore offline persistence info:", err.code);
+                });
+            }
         } catch (e) {
             console.error("Gagal inisialisasi Firebase:", e);
         }
@@ -773,15 +893,19 @@
         // Cache lokal keys
         const STORAGE_HUTANG = 'sakuku_data_hutang_v2';
         const STORAGE_CICILAN = 'sakuku_data_cicilan_v2';
+        const STORAGE_CATATAN = 'sakuku_data_catatan_v2';
         const STORAGE_ADMIN = 'sakuku_admin_name_v2';
 
         // State Aplikasi
         let hutangData = [];
         let cicilanData = [];
+        let catatanData = [];
         let currentHutangId = null;
         let activeFilter = 'all';
         let searchQuery = '';
         let currentSort = 'newest';
+        let noteFilter = 'all';
+        let noteSearchQuery = '';
         let tempCompressedImage = null;
         let rawSelectedFile = null;
 
@@ -809,36 +933,75 @@
         // ==========================================
         // FIREBASE REALTIME LISTENERS (onSnapshot)
         // ==========================================
+        function normalizeTimestamp(val) {
+            if (!val) return 0;
+            if (typeof val === 'object' && typeof val.toMillis === 'function') return val.toMillis();
+            if (typeof val === 'object' && typeof val.seconds === 'number') return val.seconds * 1000;
+            return Number(val) || 0;
+        }
+
         function subscribeFirestore() {
-            // Listener Hutang
-            db.collection("hutangs").orderBy("tanggal", "desc").onSnapshot(snapshot => {
-                hutangData = snapshot.docs.map(doc => ({
-                    id: doc.id,
-                    ...doc.data()
-                }));
+            // Listener Hutang (tanpa orderBy agar dokumen tanpa field 'tanggal' tetap terbaca)
+            db.collection("hutangs").onSnapshot(snapshot => {
+                hutangData = snapshot.docs.map(doc => {
+                    const data = doc.data();
+                    return {
+                        id: doc.id,
+                        ...data,
+                        tanggal: normalizeTimestamp(data.tanggal || data.created_at)
+                    };
+                }).sort((a, b) => (b.tanggal || 0) - (a.tanggal || 0));
+
+                console.log(`[Sakuku] Hutangs tersinkron dari Firestore: ${hutangData.length} data`);
                 saveToLocalCache();
                 refreshUI();
                 updateCloudStatus(true);
             }, error => {
                 console.error("Error snapshot hutangs:", error);
-                updateCloudStatus(false);
-                showToast("Koneksi cloud terganggu. Memakai data lokal.", "error");
+                updateCloudStatus(false, error.code || error.message);
+                const msg = error.code === 'permission-denied'
+                    ? "Akses Firestore ditolak (periksa Firestore Rules di Firebase Console)."
+                    : `Koneksi cloud terganggu (${error.code || 'offline'}). Memakai data lokal.`;
+                showToast(msg, "error");
             });
 
             // Listener Cicilan
-            db.collection("cicilan").orderBy("tanggal", "desc").onSnapshot(snapshot => {
-                cicilanData = snapshot.docs.map(doc => ({
-                    id: doc.id,
-                    ...doc.data()
-                }));
+            db.collection("cicilan").onSnapshot(snapshot => {
+                cicilanData = snapshot.docs.map(doc => {
+                    const data = doc.data();
+                    return {
+                        id: doc.id,
+                        ...data,
+                        tanggal: normalizeTimestamp(data.tanggal || data.created_at)
+                    };
+                }).sort((a, b) => (b.tanggal || 0) - (a.tanggal || 0));
+
+                console.log(`[Sakuku] Cicilan tersinkron dari Firestore: ${cicilanData.length} data`);
                 saveToLocalCache();
                 refreshUI();
             }, error => {
                 console.error("Error snapshot cicilan:", error);
             });
+
+            // Listener Catatan Tambahan
+            db.collection("catatan").onSnapshot(snapshot => {
+                catatanData = snapshot.docs.map(doc => {
+                    const data = doc.data();
+                    return {
+                        id: doc.id,
+                        ...data,
+                        tanggal: normalizeTimestamp(data.tanggal || data.updated_at || data.created_at)
+                    };
+                });
+                console.log(`[Sakuku] Catatan tersinkron dari Firestore: ${catatanData.length} data`);
+                saveToLocalCache();
+                renderCatatan();
+            }, error => {
+                console.warn("Error snapshot catatan:", error.code || error.message);
+            });
         }
 
-        function updateCloudStatus(isOnline) {
+        function updateCloudStatus(isOnline, errorDetail = '') {
             const dot = document.getElementById('sidebar-status-dot');
             const syncInd = document.getElementById('sync-indicator');
             const headerBadge = document.getElementById('header-cloud-badge');
@@ -857,14 +1020,14 @@
                 }
             } else {
                 if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
-                if (syncInd) syncInd.innerText = 'Mode Offline (Lokal)';
+                if (syncInd) syncInd.innerText = errorDetail ? `Error: ${errorDetail}` : 'Mode Offline (Lokal)';
                 if (headerBadge) {
                     headerBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-100 text-amber-800';
                     headerBadge.innerHTML = '<span class="w-1.5 h-1.5 mr-1 bg-amber-500 rounded-full"></span> Offline Mode';
                 }
                 if (settingsStatus) {
-                    settingsStatus.innerText = 'Terputus (Mode Offline)';
-                    settingsStatus.className = 'text-amber-600 font-semibold';
+                    settingsStatus.innerText = errorDetail ? `Gagal (${errorDetail})` : 'Terputus (Mode Offline)';
+                    settingsStatus.className = 'text-rose-600 font-semibold';
                 }
             }
         }
@@ -876,8 +1039,10 @@
             try {
                 const rawHutang = localStorage.getItem(STORAGE_HUTANG);
                 const rawCicilan = localStorage.getItem(STORAGE_CICILAN);
+                const rawCatatan = localStorage.getItem(STORAGE_CATATAN);
                 if (rawHutang) hutangData = JSON.parse(rawHutang);
                 if (rawCicilan) cicilanData = JSON.parse(rawCicilan);
+                if (rawCatatan) catatanData = JSON.parse(rawCatatan);
             } catch (e) {
                 console.error("Gagal baca local cache:", e);
             }
@@ -887,6 +1052,7 @@
             try {
                 localStorage.setItem(STORAGE_HUTANG, JSON.stringify(hutangData));
                 localStorage.setItem(STORAGE_CICILAN, JSON.stringify(cicilanData));
+                localStorage.setItem(STORAGE_CATATAN, JSON.stringify(catatanData));
             } catch (e) {
                 console.warn("Storage penuh:", e);
             }
@@ -907,30 +1073,26 @@
             }
 
             // Desktop Nav
+            const navActiveClass = 'nav-link w-full text-left flex items-center gap-3 py-3 px-4 rounded-xl font-medium transition duration-150 bg-indigo-700/80 text-white shadow-sm';
+            const navIdleClass = 'nav-link w-full text-left flex items-center gap-3 py-3 px-4 rounded-xl font-medium transition duration-150 text-indigo-200 hover:text-white hover:bg-indigo-800/60';
             const navDashboard = document.getElementById('btn-nav-dashboard');
             const navHutang = document.getElementById('btn-nav-data-hutang');
-            if (navDashboard && navHutang) {
-                if (menuId === 'dashboard') {
-                    navDashboard.className = 'nav-link w-full text-left flex items-center gap-3 py-3 px-4 rounded-xl font-medium transition duration-150 bg-indigo-700/80 text-white shadow-sm';
-                    navHutang.className = 'nav-link w-full text-left flex items-center gap-3 py-3 px-4 rounded-xl font-medium transition duration-150 text-indigo-200 hover:text-white hover:bg-indigo-800/60';
-                } else if (menuId === 'data-hutang' || menuId === 'detail-hutang') {
-                    navHutang.className = 'nav-link w-full text-left flex items-center gap-3 py-3 px-4 rounded-xl font-medium transition duration-150 bg-indigo-700/80 text-white shadow-sm';
-                    navDashboard.className = 'nav-link w-full text-left flex items-center gap-3 py-3 px-4 rounded-xl font-medium transition duration-150 text-indigo-200 hover:text-white hover:bg-indigo-800/60';
-                }
-            }
+            const navCatatan = document.getElementById('btn-nav-catatan');
+
+            if (navDashboard) navDashboard.className = menuId === 'dashboard' ? navActiveClass : navIdleClass;
+            if (navHutang) navHutang.className = (menuId === 'data-hutang' || menuId === 'detail-hutang') ? navActiveClass : navIdleClass;
+            if (navCatatan) navCatatan.className = menuId === 'catatan' ? navActiveClass : navIdleClass;
 
             // Mobile Nav
+            const bottomActiveClass = 'flex flex-col items-center justify-center w-full h-full text-indigo-700 transition';
+            const bottomIdleClass = 'flex flex-col items-center justify-center w-full h-full text-slate-400 transition';
             const bottomDash = document.getElementById('btn-bottom-dashboard');
             const bottomHutang = document.getElementById('btn-bottom-data-hutang');
-            if (bottomDash && bottomHutang) {
-                if (menuId === 'dashboard') {
-                    bottomDash.className = 'flex flex-col items-center justify-center w-full h-full text-indigo-700 transition';
-                    bottomHutang.className = 'flex flex-col items-center justify-center w-full h-full text-slate-400 transition';
-                } else if (menuId === 'data-hutang' || menuId === 'detail-hutang') {
-                    bottomHutang.className = 'flex flex-col items-center justify-center w-full h-full text-indigo-700 transition';
-                    bottomDash.className = 'flex flex-col items-center justify-center w-full h-full text-slate-400 transition';
-                }
-            }
+            const bottomCatatan = document.getElementById('btn-bottom-catatan');
+
+            if (bottomDash) bottomDash.className = menuId === 'dashboard' ? bottomActiveClass : bottomIdleClass;
+            if (bottomHutang) bottomHutang.className = (menuId === 'data-hutang' || menuId === 'detail-hutang') ? bottomActiveClass : bottomIdleClass;
+            if (bottomCatatan) bottomCatatan.className = menuId === 'catatan' ? bottomActiveClass : bottomIdleClass;
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -947,11 +1109,26 @@
                     document.getElementById('btn-text-modal-hutang').innerText = 'Simpan ke Cloud';
                 }
                 if (id === 'modalCicilanBaru') {
-                    document.getElementById('inputBayarTanggal').valueAsDate = new Date();
+                    if (!document.getElementById('editCicilanId').value) {
+                        document.getElementById('inputBayar').value = '';
+                        document.getElementById('inputBayarKet').value = '';
+                        document.getElementById('inputBayarTanggal').valueAsDate = new Date();
+                        document.getElementById('title-modal-cicilan').innerText = 'Catat Cicilan Pembayaran';
+                        document.getElementById('btn-text-modal-cicilan').innerText = 'Simpan Cicilan ke Cloud';
+                        hapusBuktiTerpilih();
+                    }
                     const h = hutangData.find(x => x.id === currentHutangId);
                     if (h) {
                         document.getElementById('hint-sisa-cicilan').innerText = formatRp(h.sisa_hutang);
                     }
+                }
+                if (id === 'modalCatatanBaru' && !document.getElementById('editCatatanId').value) {
+                    document.getElementById('inputNoteTitle').value = '';
+                    document.getElementById('inputNoteContent').value = '';
+                    document.getElementById('inputNoteColor').value = 'amber';
+                    document.getElementById('inputNotePinned').checked = false;
+                    document.getElementById('title-modal-catatan').innerText = 'Tambah Catatan Baru';
+                    document.getElementById('btn-text-modal-catatan').innerText = 'Simpan Catatan';
                 }
             }
         }
@@ -961,13 +1138,26 @@
             if (modal) {
                 modal.classList.add('hidden');
                 document.body.style.overflow = '';
+                if (id === 'modalHutangBaru') {
+                    document.getElementById('editHutangId').value = '';
+                }
+                if (id === 'modalCicilanBaru') {
+                    document.getElementById('editCicilanId').value = '';
+                }
+                if (id === 'modalCatatanBaru') {
+                    document.getElementById('editCatatanId').value = '';
+                }
             }
         }
 
         window.addEventListener('click', (e) => {
             if (e.target.classList.contains('fixed') && e.target.classList.contains('backdrop-blur-sm')) {
-                e.target.classList.add('hidden');
-                document.body.style.overflow = '';
+                if (e.target.id) {
+                    closeModal(e.target.id);
+                } else {
+                    e.target.classList.add('hidden');
+                    document.body.style.overflow = '';
+                }
             }
         });
 
@@ -1134,6 +1324,7 @@
             renderTopHutang();
             renderRecentPayments();
             renderTableAndCards();
+            renderCatatan();
             if (currentHutangId) {
                 renderDetailHutang(currentHutangId);
             }
@@ -1509,10 +1700,13 @@
                             </div>
                         </div>
 
-                        <div class="flex items-center gap-2 shrink-0">
-                            <span class="hidden sm:inline-block bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold border border-emerald-200">
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="hidden sm:inline-block bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold border border-emerald-200 mr-1">
                                 Diterima
                             </span>
+                            <button onclick="editCicilan('${c.id}')" title="Edit cicilan ini" class="w-8 h-8 rounded-xl text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 flex items-center justify-center transition">
+                                <i class="fas fa-pen-to-square text-sm"></i>
+                            </button>
                             <button onclick="konfirmasiHapusCicilan('${c.id}')" title="Hapus cicilan ini" class="w-8 h-8 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition">
                                 <i class="fas fa-trash-can text-sm"></i>
                             </button>
@@ -1704,11 +1898,42 @@
             }
         }
 
+        function editCicilan(cicilanId) {
+            const c = cicilanData.find(x => x.id === cicilanId);
+            if (!c) return;
+
+            document.getElementById('editCicilanId').value = c.id;
+            document.getElementById('inputBayar').value = c.jumlah;
+            document.getElementById('inputBayarKet').value = c.keterangan || '';
+            if (c.tanggal) {
+                const d = new Date(c.tanggal);
+                const yyyy = d.getFullYear();
+                const mm = String(d.getMonth() + 1).padStart(2, '0');
+                const dd = String(d.getDate()).padStart(2, '0');
+                document.getElementById('inputBayarTanggal').value = `${yyyy}-${mm}-${dd}`;
+            }
+
+            if (c.url_bukti) {
+                tempCompressedImage = c.url_bukti;
+                document.getElementById('bukti-placeholder').classList.add('hidden');
+                document.getElementById('bukti-preview-box').classList.remove('hidden');
+                document.getElementById('bukti-preview-img').src = c.url_bukti;
+                document.getElementById('file-name-display').innerText = 'Bukti tersimpan';
+            } else {
+                hapusBuktiTerpilih();
+            }
+
+            document.getElementById('title-modal-cicilan').innerText = 'Edit Cicilan Pembayaran';
+            document.getElementById('btn-text-modal-cicilan').innerText = 'Perbarui Cicilan';
+            openModal('modalCicilanBaru');
+        }
+
         async function simpanCicilan(event) {
             event.preventDefault();
             const btn = document.getElementById('btnSimpanCicilan');
             const originalBtnHtml = btn.innerHTML;
 
+            const editId = document.getElementById('editCicilanId').value;
             const bayar = parseInt(document.getElementById('inputBayar').value);
             const ket = document.getElementById('inputBayarKet').value.trim();
             const tglVal = document.getElementById('inputBayarTanggal').value;
@@ -1728,27 +1953,52 @@
             try {
                 // Simpan gambar langsung di Firestore (100% Gratis - Tanpa Perlu Firebase Storage / Blaze)
                 const urlBukti = tempCompressedImage || null;
-                const sisaBaru = Math.max(0, hutangRef.sisa_hutang - bayar);
 
-                if (isFirebaseActive && db) {
-                    // Tambah data cicilan
-                    await db.collection("cicilan").add({
-                        id_hutang: currentHutangId,
-                        jumlah: bayar,
-                        tanggal: timestamp,
-                        keterangan: ket,
-                        url_bukti: urlBukti,
-                        created_at: Date.now()
-                    });
+                if (editId) {
+                    const oldCicilan = cicilanData.find(x => x.id === editId);
+                    const oldJumlah = oldCicilan ? (Number(oldCicilan.jumlah) || 0) : 0;
+                    const selisih = bayar - oldJumlah;
+                    const sisaBaru = Math.max(0, Math.min(hutangRef.total_hutang, hutangRef.sisa_hutang - selisih));
 
-                    // Update sisa hutang pada dokumen peminjam
-                    await db.collection("hutangs").doc(currentHutangId).update({
-                        sisa_hutang: sisaBaru,
-                        updated_at: Date.now()
-                    });
+                    if (isFirebaseActive && db) {
+                        await db.collection("cicilan").doc(editId).update({
+                            jumlah: bayar,
+                            tanggal: timestamp,
+                            keterangan: ket,
+                            url_bukti: urlBukti,
+                            updated_at: Date.now()
+                        });
+
+                        await db.collection("hutangs").doc(currentHutangId).update({
+                            sisa_hutang: sisaBaru,
+                            updated_at: Date.now()
+                        });
+                    }
+                    showToast(`Cicilan berhasil diperbarui!`);
+                } else {
+                    const sisaBaru = Math.max(0, hutangRef.sisa_hutang - bayar);
+
+                    if (isFirebaseActive && db) {
+                        // Tambah data cicilan
+                        await db.collection("cicilan").add({
+                            id_hutang: currentHutangId,
+                            jumlah: bayar,
+                            tanggal: timestamp,
+                            keterangan: ket,
+                            url_bukti: urlBukti,
+                            created_at: Date.now()
+                        });
+
+                        // Update sisa hutang pada dokumen peminjam
+                        await db.collection("hutangs").doc(currentHutangId).update({
+                            sisa_hutang: sisaBaru,
+                            updated_at: Date.now()
+                        });
+                    }
+                    showToast(`Cicilan ${formatRp(bayar)} berhasil dicatat di Cloud!`);
                 }
 
-                showToast(`Cicilan ${formatRp(bayar)} berhasil dicatat di Cloud!`);
+                document.getElementById('editCicilanId').value = '';
                 closeModal('modalCicilanBaru');
 
                 document.getElementById('inputBayar').value = '';
@@ -1827,6 +2077,229 @@
         }
 
         // ==========================================
+        // CATATAN TAMBAHAN (NOTES)
+        // ==========================================
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function setNoteFilter(filter) {
+            noteFilter = filter;
+            ['all', 'pinned'].forEach(f => {
+                const btn = document.getElementById('tab-note-' + f);
+                if (!btn) return;
+                btn.className = f === filter
+                    ? 'flex-1 sm:flex-none px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs font-semibold transition'
+                    : 'flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+            });
+            renderCatatan();
+        }
+
+        function handleNoteSearch() {
+            noteSearchQuery = (document.getElementById('noteSearchInput').value || '').trim().toLowerCase();
+            renderCatatan();
+        }
+
+        function renderCatatan() {
+            const container = document.getElementById('catatan-grid-container');
+            const emptyState = document.getElementById('catatan-empty-state');
+            if (!container || !emptyState) return;
+
+            const filtered = catatanData.filter(n => {
+                if (noteFilter === 'pinned' && !n.pinned) return false;
+                if (noteSearchQuery) {
+                    const matchTitle = (n.judul || '').toLowerCase().includes(noteSearchQuery);
+                    const matchBody = (n.isi || '').toLowerCase().includes(noteSearchQuery);
+                    return matchTitle || matchBody;
+                }
+                return true;
+            }).sort((a, b) => {
+                if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
+                return (b.tanggal || 0) - (a.tanggal || 0);
+            });
+
+            container.innerHTML = '';
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            const colorStyles = {
+                amber: 'bg-amber-50/90 border-amber-200 border-t-4 border-t-amber-400',
+                indigo: 'bg-indigo-50/90 border-indigo-200 border-t-4 border-t-indigo-500',
+                emerald: 'bg-emerald-50/90 border-emerald-200 border-t-4 border-t-emerald-500',
+                rose: 'bg-rose-50/90 border-rose-200 border-t-4 border-t-rose-500',
+                slate: 'bg-white border-slate-200 border-t-4 border-t-slate-400'
+            };
+
+            filtered.forEach(n => {
+                const style = colorStyles[n.warna] || colorStyles.amber;
+                const safeTitle = escapeHtml(n.judul || 'Tanpa Judul');
+                const safeBody = escapeHtml(n.isi || '').replace(/\n/g, '<br>');
+                const pinBtnClass = n.pinned
+                    ? 'text-amber-600 bg-amber-100 hover:bg-amber-200'
+                    : 'text-slate-400 hover:text-amber-600 hover:bg-white/80';
+
+                container.innerHTML += `
+                    <div class="${style} border rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <h4 class="font-bold text-slate-800 text-sm sm:text-base leading-snug break-words">${safeTitle}</h4>
+                                <button onclick="togglePinCatatan('${n.id}')" title="${n.pinned ? 'Lepas Pin' : 'Pin Catatan'}" class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition ${pinBtnClass}">
+                                    <i class="fas fa-thumbtack text-xs"></i>
+                                </button>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed break-words">${safeBody}</p>
+                        </div>
+
+                        <div class="pt-3 border-t border-black/5 flex items-center justify-between text-[11px] text-slate-500">
+                            <span><i class="far fa-clock mr-1"></i>${formatTanggal(n.tanggal)}</span>
+                            <div class="flex items-center gap-1">
+                                <button onclick="editCatatan('${n.id}')" title="Edit catatan" class="w-7 h-7 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-white/80 flex items-center justify-center transition">
+                                    <i class="fas fa-pen-to-square text-xs"></i>
+                                </button>
+                                <button onclick="konfirmasiHapusCatatan('${n.id}')" title="Hapus catatan" class="w-7 h-7 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-white/80 flex items-center justify-center transition">
+                                    <i class="fas fa-trash-can text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        async function simpanCatatan(event) {
+            event.preventDefault();
+            const btn = document.getElementById('btnSimpanCatatan');
+            const originalBtnHtml = btn.innerHTML;
+
+            const editId = document.getElementById('editCatatanId').value;
+            const judul = document.getElementById('inputNoteTitle').value.trim();
+            const isi = document.getElementById('inputNoteContent').value.trim();
+            const warna = document.getElementById('inputNoteColor').value || 'amber';
+            const pinned = document.getElementById('inputNotePinned').checked;
+
+            if (!isi) {
+                showToast("Isi catatan tidak boleh kosong!", "error");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Menyimpan...`;
+
+            const now = Date.now();
+            const payload = {
+                judul: judul || 'Catatan',
+                isi,
+                warna,
+                pinned,
+                tanggal: now,
+                updated_at: now
+            };
+
+            try {
+                let savedToCloud = false;
+                if (isFirebaseActive && db) {
+                    try {
+                        if (editId && !editId.startsWith('local_')) {
+                            await db.collection("catatan").doc(editId).update(payload);
+                        } else {
+                            await db.collection("catatan").add({ ...payload, created_at: now });
+                        }
+                        savedToCloud = true;
+                    } catch (cloudErr) {
+                        console.warn("Gagal simpan catatan ke Firestore, fallback ke lokal:", cloudErr);
+                        if (cloudErr.code === 'permission-denied') {
+                            showToast("Publish Firestore Rules untuk 'catatan' agar sinkron ke Cloud. Disimpan lokal sementara.", "error");
+                        }
+                    }
+                }
+
+                if (!savedToCloud) {
+                    if (editId) {
+                        const idx = catatanData.findIndex(n => n.id === editId);
+                        if (idx !== -1) catatanData[idx] = { ...catatanData[idx], ...payload };
+                    } else {
+                        catatanData.unshift({ id: 'local_' + now, ...payload, created_at: now });
+                    }
+                    saveToLocalCache();
+                    renderCatatan();
+                } else {
+                    showToast(editId ? "Catatan berhasil diperbarui!" : "Catatan tersimpan di Cloud!");
+                }
+
+                document.getElementById('editCatatanId').value = '';
+                closeModal('modalCatatanBaru');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalBtnHtml;
+            }
+        }
+
+        function editCatatan(id) {
+            const n = catatanData.find(x => x.id === id);
+            if (!n) return;
+
+            document.getElementById('editCatatanId').value = n.id;
+            document.getElementById('inputNoteTitle').value = n.judul || '';
+            document.getElementById('inputNoteContent').value = n.isi || '';
+            document.getElementById('inputNoteColor').value = n.warna || 'amber';
+            document.getElementById('inputNotePinned').checked = Boolean(n.pinned);
+
+            document.getElementById('title-modal-catatan').innerText = 'Edit Catatan';
+            document.getElementById('btn-text-modal-catatan').innerText = 'Perbarui Catatan';
+            openModal('modalCatatanBaru');
+        }
+
+        async function togglePinCatatan(id) {
+            const n = catatanData.find(x => x.id === id);
+            if (!n) return;
+            const nextPinned = !n.pinned;
+
+            if (isFirebaseActive && db && !id.startsWith('local_')) {
+                try {
+                    await db.collection("catatan").doc(id).update({
+                        pinned: nextPinned,
+                        updated_at: Date.now()
+                    });
+                    return;
+                } catch (err) {
+                    console.warn("Gagal update pin ke Cloud:", err);
+                }
+            }
+            n.pinned = nextPinned;
+            saveToLocalCache();
+            renderCatatan();
+        }
+
+        async function konfirmasiHapusCatatan(id) {
+            const n = catatanData.find(x => x.id === id);
+            if (!n) return;
+
+            if (!confirm(`Hapus catatan "${n.judul || 'Tanpa Judul'}"?`)) return;
+
+            if (isFirebaseActive && db && !id.startsWith('local_')) {
+                try {
+                    await db.collection("catatan").doc(id).delete();
+                    showToast("Catatan berhasil dihapus.");
+                    return;
+                } catch (err) {
+                    console.warn("Gagal hapus catatan di Cloud:", err);
+                }
+            }
+            catatanData = catatanData.filter(x => x.id !== id);
+            saveToLocalCache();
+            renderCatatan();
+            showToast("Catatan berhasil dihapus.");
+        }
+
+        // ==========================================
         // EKSPOR & IMPOR DATA
         // ==========================================
         function exportDataJSON() {
@@ -1836,7 +2309,8 @@
                 projectId: 'datang-fb65d',
                 exportedAt: new Date().toISOString(),
                 hutang: hutangData,
-                cicilan: cicilanData
+                cicilan: cicilanData,
+                catatan: catatanData
             };
 
             const blob = new Blob([JSON.stringify(dataToExport, null, 2)], { type: 'application/json' });
@@ -1897,6 +2371,12 @@
                             for (const h of parsed.hutang) {
                                 const { id, ...data } = h;
                                 await db.collection("hutangs").add(data);
+                            }
+                            if (Array.isArray(parsed.catatan)) {
+                                for (const n of parsed.catatan) {
+                                    const { id, ...data } = n;
+                                    await db.collection("catatan").add(data);
+                                }
                             }
                         }
                         closeModal('modalBackup');

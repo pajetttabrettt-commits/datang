@@ -8,6 +8,9 @@ service cloud.firestore {
     match /cicilan/{document=**} {
       allow read, write: if true;
     }
+    match /catatan/{document=**} {
+      allow read, write: if true;
+    }
   }
 }
 

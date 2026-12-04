@@ -26,3 +26,4 @@ Aplikasi ini bersifat *client-side* murni (*zero-build*).
 2. Pilih menu **Pages** di sebelah kiri.
 3. Pada bagian **Build and deployment** > **Branch**, pilih `main` (atau `master`) dan folder `/ (root)`.
 4. Klik **Save**. Web Anda akan langsung aktif secara publik dalam 1-2 menit!
+
